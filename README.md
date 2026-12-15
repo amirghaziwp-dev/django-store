@@ -1,8 +1,6 @@
 # فروشگاه | تمرین جنگو
 
-بر پایهٔ [مخزن آموزشی درس](https://github.com/navidimani-sisco/django-store) · [نمودار ERD](docs/ERD.pdf)
-
-پروژه‌ی آموزشی با SQLite، MDUI و قالب‌های فارسی. نیازی به XAMPP یا فایل env نیست. کدها برای اجرای محلی هستند.
+· [نمودار ERD](docs/ERD.pdf)
 
 ## شروع در ویندوز
 
