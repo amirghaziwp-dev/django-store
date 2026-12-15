@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load shop %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block main %}
+<a class="back" href="{% url 'store:catalog' %}">محصولات / {{ product.name }}</a>
+<section class="panel split">
+    <div class="gallery">
+        {% include 'includes/photo.html' %}
+        {% if product.images.exists %}
+        <div class="thumbs">
+            <button aria-label="تصویر اصلی">{% include 'includes/photo.html' %}</button>
+            {% for image in product.images.all %}<button><img class="photo" src="{{ image.image.url }}" alt="نمای {{ forloop.counter }}"></button>{% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    <div>
+        <div class="row"><span class="tag">{{ product.stock|fa }} عدد در انبار</span>{% include 'includes/like.html' %}</div>
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.description }}</p>
+        <p><span id="likes-count">{{ product.like_set.count|fa }}</span> لایک · <a id="comments-count" href="#comments">{{ product.comment_set.count|fa }} دیدگاه</a></p>
+        <h2>{{ product.price|price }} <small>تومان</small></h2>
+        {% include 'includes/buy.html' with full=True %}
+        {% if perms.store.change_product %}<p><a href="{% url 'admin:store_product_change' product.pk %}">ویرایش عکس و گالری محصول</a></p>{% endif %}
+    </div>
+</section>
+<section class="panel section" id="comments">
+    <h2>دیدگاه‌های محصول</h2>
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'order:add_comment' product.pk %}">
+        {% csrf_token %}
+        <textarea name="text" required maxlength="1000" rows="3" aria-label="دیدگاه" placeholder="نظرتان را درباره این محصول بنویسید…"></textarea>
+        <button class="btn">ثبت دیدگاه</button>
+    </form>
+    {% else %}<a href="{% url 'accounts:login' %}?next={{ request.path }}">برای ثبت دیدگاه وارد شوید</a>{% endif %}
+    {% for entry in product.comment_set.all reversed %}
+        <article><strong>{{ entry.user.username }}</strong> · <small>{{ entry.created_at|date:'Y/m/d H:i'|fa }}</small><p>{{ entry.text|linebreaksbr }}</p></article>
+    {% empty %}<p>هنوز دیدگاهی ثبت نشده است.</p>{% endfor %}
+</section>
+<script>
+    const photo = document.querySelector('.gallery > img');
+    document.querySelectorAll('.thumbs button').forEach(button => {
+        button.onclick = () => {
+            photo.src = button.querySelector('img').src;
+        };
+    });
+</script>
+{% endblock %}

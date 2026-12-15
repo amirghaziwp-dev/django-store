@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl" class="mdui-theme-light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>فروشگاه | {% block title %}خانه{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'lib/mdui.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <script defer src="{% static 'lib/mdui.global.js' %}"></script>
+    <script defer src="{% static 'js/main.js' %}"></script>
+    <script defer src="{% static 'js/actions.js' %}"></script>
+</head>
+<body>
+    {% include 'includes/header.html' %}
+    <div id="feedback" role="status" hidden></div>
+    <main class="wrap" data-page="{{ request.resolver_match.url_name }}">
+        {% for message in messages %}<p class="notice {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+        {% block main %}{% endblock %}
+    </main>
+    {% include 'includes/footer.html' %}
+</body>
+</html>

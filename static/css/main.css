@@ -1,0 +1,115 @@
+@import url("layout.css");
+@import url("components.css");
+#feedback {
+  position: fixed;
+  z-index: 200;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  background: #123852;
+  box-shadow: 0 6px 24px #10264726;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 16px;
+  pointer-events: none;
+}
+#feedback.failed { background: #992442; }
+@font-face {
+  font-family: Vazir;
+  src: url("../lib/vazirmatn-arabic-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --blue: #204fea;
+  --ink: #14223b;
+  --muted: #5b6b83;
+  --edge: #e1e7f0;
+  --mdui-color-primary: 32, 79, 234;
+  --mdui-shape-corner-extra-small: 12px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f9fc;
+  color: var(--ink);
+  font:
+    500 15px/1.8 Vazir,
+    Tahoma,
+    sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.wrap {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+main.wrap {
+  flex: 1;
+  margin: 30px auto 60px;
+}
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+a:hover {
+  color: #1236ad;
+}
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.5;
+  margin: 0 0 18px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(24px, 3vw, 32px);
+}
+h2 {
+  font-size: 23px;
+}
+h3 {
+  font-size: 17px;
+}
+p {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+small {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 13px;
+}

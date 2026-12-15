@@ -1,0 +1,20 @@
+<div class="field">
+<mdui-text-field
+    label="{{ field.label }}"
+    name="{{ field.html_name }}"
+    {% if field.value and field.field.widget.input_type != 'password' %}value="{{ field.value }}"{% endif %}
+    type="{{ field.field.widget.input_type }}"
+    {% if field.field.widget.attrs.autocomplete %}
+        autocomplete="{{ field.field.widget.attrs.autocomplete }}"
+    {% endif %}
+    {% if field.field.widget.input_type == 'password' %}
+        toggle-password
+    {% endif %}
+    {% if field.field.required %}required{% endif %}
+    {% if field.errors %}
+        data-server-error="{{ field.errors.0 }}"
+    {% endif %}
+>
+</mdui-text-field>
+{% if field.errors %}{{ field.errors }}{% elif field.help_text %}<div class="hint">{{ field.help_text }}</div>{% endif %}
+</div>

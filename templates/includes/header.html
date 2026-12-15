@@ -1,0 +1,10 @@
+{% load shop %}
+<header><div class="wrap bar">
+    <a class="logo" href="{% url 'home' %}"><i>{% include 'includes/icon.html' with name='store' %}</i>فروشگاه</a>
+    {% include 'includes/navigation.html' %}
+    <div class="actions">
+        <a class="cart" href="{% url 'order:cart' %}" aria-label="سبد خرید">{% include 'includes/icon.html' with name='shopping-bag' %} سبد خرید <b>{{ cart_count|default:0|fa }}</b></a>
+        <a class="btn" href="{% url 'accounts:login' %}">{% include 'includes/icon.html' with name='user-round' %}{% if user.is_authenticated %}پروفایل من{% else %}ورود{% endif %}</a>
+        {% if not user.is_authenticated %}<a href="{% url 'accounts:register' %}">ثبت‌نام</a>{% endif %}
+    </div>
+</div></header>

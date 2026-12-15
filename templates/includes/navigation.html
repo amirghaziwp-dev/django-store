@@ -1,0 +1,8 @@
+{% with page=request.resolver_match.url_name %}
+<nav>
+    <a class="{% if page == 'home' %}active{% endif %}" href="{% url 'home' %}">خانه</a>
+    <a class="{% if page == 'catalog' or page == 'product_detail' %}active{% endif %}" href="{% url 'store:catalog' %}">محصولات</a>
+    <a class="{% if page == 'likes' %}active{% endif %}" href="{% url 'order:likes' %}">{% include 'includes/icon.html' with name='heart' %}علاقه‌مندی‌ها</a>
+    <a class="{% if page == 'comments' %}active{% endif %}" href="{% url 'order:comments' %}">{% include 'includes/icon.html' with name='message-square' %}دیدگاه‌های من</a>
+</nav>
+{% endwith %}

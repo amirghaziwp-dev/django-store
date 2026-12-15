@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load shop %}
+{% block title %}سبد خرید{% endblock %}
+{% block main %}
+<div class="row"><h1>سبد خرید</h1><a href="{% url 'store:catalog' %}">ادامه خرید {% include 'includes/icon.html' with name='arrow-left' %}</a></div>
+<section class="panel">
+    {% for item in items %}
+    {% with product=item.product %}
+    <article class="line">
+        {% include 'includes/photo.html' %}
+        <div class="grow">
+            {% if product.is_active %}<a href="{% url 'store:product_detail' product.pk %}">{{ product.name }}</a>{% else %}{{ product.name }} (غیرفعال){% endif %}
+            <div><small>قیمت واحد: {{ product.price|price }} تومان</small></div>
+            {% if product.stock < item.quantity %}<small>موجودی کافی نیست.</small>{% endif %}
+        </div>
+        <form method="post" class="actions" action="{% url 'order:change_cart' product.pk %}">
+            {% csrf_token %}
+            <button class="round" name="action" value="add" aria-label="افزایش تعداد" {% if product.stock <= item.quantity or not product.is_active %}disabled{% endif %}>{% include 'includes/icon.html' with name='plus' %}</button>
+            {{ item.quantity|fa }}
+            <button class="round" name="action" value="minus" aria-label="کاهش تعداد">{% include 'includes/icon.html' with name='minus' %}</button>
+            <button class="round" name="action" value="remove" aria-label="حذف از سبد">{% include 'includes/icon.html' with name='trash-2' %}</button>
+        </form>
+        <strong>{{ item.subtotal|price }} تومان</strong>
+    </article>
+    {% endwith %}
+    {% empty %}<p class="empty">سبد خرید شما خالی است. <a href="{% url 'store:catalog' %}">انتخاب محصول</a></p>{% endfor %}
+    {% if items %}<div class="row total"><strong>جمع سبد خرید</strong><strong>{{ total|price }} تومان</strong></div>{% endif %}
+</section>
+{% endblock %}

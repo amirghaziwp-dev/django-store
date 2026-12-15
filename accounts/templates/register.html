@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}ثبت‌نام{% endblock %}
+{% block main %}
+<section class="panel account">
+    <h1>ایجاد حساب کاربری</h1>
+    <p>قبلاً ثبت‌نام کرده‌اید؟ <a href="{% url 'accounts:login' %}">ورود به حساب</a></p>
+    <form class="fields" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="pair">{{ form.username.as_field_group }}{{ form.email.as_field_group }}</div>
+        <div class="pair">{{ form.first_name.as_field_group }}{{ form.last_name.as_field_group }}</div>
+        <strong>اطلاعات پروفایل <small>(اختیاری)</small></strong>
+        {{ form.phone.as_field_group }}
+        {{ form.image.as_field_group }}
+        {{ form.password1.as_field_group }}
+        {{ form.password2.as_field_group }}
+        <button class="btn">ثبت‌نام</button>
+    </form>
+</section>
+{% endblock %}

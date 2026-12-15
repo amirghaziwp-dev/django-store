@@ -1,0 +1,15 @@
+{% load shop %}
+<div class="grid">
+{% for product in products %}
+    <mdui-card class="card" variant="outlined">
+        <div class="pin">{% include 'includes/like.html' %}</div>
+        <a class="item" href="{% url 'store:product_detail' product.pk %}">
+            {% include 'includes/photo.html' %}
+            <h3>{{ product.name }}</h3>
+        </a>
+        <div class="row"><strong>{{ product.price|price }} <small>تومان</small></strong>{% include 'includes/buy.html' %}</div>
+    </mdui-card>
+{% empty %}
+    <div class="panel empty">هنوز محصولی اینجا نیست. <a href="{% url 'store:catalog' %}">مشاهده فروشگاه</a></div>
+{% endfor %}
+</div>

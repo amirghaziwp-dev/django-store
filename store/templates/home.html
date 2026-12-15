@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block main %}
+    {% with product=featured_products.0 %}
+    {% if product %}
+    <section class="hero">
+        <div class="copy">
+            <span class="tag">{% include 'includes/icon.html' with name='star' %} محصول ویژه</span>
+            <h1>{{ product.name }}</h1>
+            <p>{{ product.description|truncatechars:90 }}</p>
+            <a class="btn" href="{% url 'store:product_detail' product.pk %}">مشاهده محصول {% include 'includes/icon.html' with name='arrow-left' %}</a>
+        </div>
+        {% include 'includes/photo.html' %}
+    </section>
+    {% endif %}
+    {% endwith %}
+    <div class="row section">
+        <h2>جدیدترین محصولات</h2>
+        <a href="{% url 'store:catalog' %}">مشاهده همه {% include 'includes/icon.html' with name='arrow-left' %}</a>
+    </div>
+    {% include 'includes/grid.html' with products=latest_products %}
+    {% if featured_products|length > 1 %}
+        <h2 class="section">محصولات ویژه</h2>
+        {% include 'includes/grid.html' with products=featured_products %}
+    {% endif %}
+    {% if cheapest_products|length > 4 %}
+        <h2 class="section">ارزان‌ترین محصولات</h2>
+        {% include 'includes/grid.html' with products=cheapest_products %}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% url 'store:product_detail' product.pk as detail %}
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'order:like' product.pk %}">
+    {% csrf_token %}
+    <button class="round heart {% if product.pk in liked_ids %}liked{% endif %}" aria-label="{% if product.pk in liked_ids %}حذف از علاقه‌مندی‌ها{% else %}لایک محصول{% endif %}">{% include 'includes/icon.html' with name='heart' %}</button>
+</form>
+{% else %}
+<a class="round heart" href="{% url 'accounts:login' %}?next={{ detail }}" aria-label="ورود برای لایک">{% include 'includes/icon.html' with name='heart' %}</a>
+{% endif %}

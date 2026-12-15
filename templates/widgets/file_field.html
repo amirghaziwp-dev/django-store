@@ -1,0 +1,6 @@
+<div class="upload">
+    <label for="{{ field.id_for_label }}">{% include 'includes/icon.html' with name='camera' %} {{ field.label }}</label>
+    {{ field }}
+    {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+    {{ field.errors }}
+</div>

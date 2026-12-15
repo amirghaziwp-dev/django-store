@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load shop %}
+{% block title %}دیدگاه‌های من{% endblock %}
+{% block main %}
+<h1>دیدگاه‌های من</h1>
+<section class="panel">
+    {% for entry in comments %}
+    <article class="line">
+        {% include 'includes/photo.html' with product=entry.product %}
+        <div class="grow">
+            <a href="{% url 'store:product_detail' entry.product_id %}#comments">{{ entry.product.name }}</a>
+            <p>{{ entry.text|linebreaksbr }}</p>
+            <small>{{ entry.created_at|date:'Y/m/d H:i'|fa }}</small>
+        </div>
+    </article>
+    {% empty %}<p class="empty">هنوز دیدگاهی ننوشته‌اید. <a href="{% url 'store:catalog' %}">دیدن محصولات</a></p>{% endfor %}
+</section>
+{% endblock %}

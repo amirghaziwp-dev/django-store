@@ -1,0 +1,9 @@
+{% if product.stock %}
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'order:change_cart' product.pk %}">
+        {% csrf_token %}<button class="btn" aria-label="افزودن به سبد خرید">{% include 'includes/icon.html' with name='shopping-bag' %}{% if full %}افزودن به سبد خرید{% endif %}</button>
+    </form>
+    {% else %}
+    <a class="btn" href="{% url 'accounts:login' %}?next={% url 'store:product_detail' product.pk %}" aria-label="ورود برای خرید">{% include 'includes/icon.html' with name='shopping-bag' %}{% if full %}ورود برای خرید{% endif %}</a>
+    {% endif %}
+{% else %}<small>ناموجود</small>{% endif %}

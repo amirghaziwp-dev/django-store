@@ -1,0 +1,1 @@
+{% load static %}<img class="photo" src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/product-placeholder.png' %}{% endif %}" alt="{{ product.name }}">
